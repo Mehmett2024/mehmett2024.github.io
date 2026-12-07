@@ -6,10 +6,12 @@
 <meta name="theme-color" content="#1769e0">
 <meta name="description" content="PUSULA — fırsatları keşfet, paylaş, bağlantı kur. Bireysel kullanıcılar ve işletmeler için ücretsiz topluluk platformu.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PUSULA | Fırsatlar ve çözümler">
-<meta property="og:description" content="Fırsatları keşfet, paylaş, bağlantı kur. Bireysel kullanıcılar ve işletmeler için ücretsiz topluluk platformu.">
+<meta property="og:description" content="Fırsatları keşfet, paylaş ve toplulukla bağlantı kur.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"PUSULA","description":"Fırsatları keşfet, paylaş ve toplulukla bağlantı kur.","inLanguage":"tr-TR"}</script>
+<meta name="color-scheme" content="light">
 <meta property="og:url" content="https://mehmett2024.github.io/Pusula/">
 <link rel="canonical" href="https://mehmett2024.github.io/Pusula/">
 <title>PUSULA | Fırsatlar ve çözümler</title>
@@ -53,11 +55,11 @@
 </section>
 <section id="page-post-detail" class="page hidden"><div style="margin-bottom:12px"><button class="btn btn-light" onclick="go('home')">← Ana akışa dön</button></div><div id="postDetailContent"></div></section>
 <section id="page-explore" class="page hidden"><div class="card"><h2 class="section-title">Keşfet</h2><p class="muted">Paylaşımları kategoriye göre incele.</p><div class="tabs" id="categoryTabs"><button class="tab active" onclick="setCategory('Tümü',this)">Tümü</button><button class="tab" onclick="setCategory('İş',this)">İş</button><button class="tab" onclick="setCategory('Alışveriş',this)">Alışveriş</button><button class="tab" onclick="setCategory('Hizmet',this)">Hizmet</button><button class="tab" onclick="setCategory('Eğitim',this)">Eğitim</button><button class="tab" onclick="setCategory('Teknoloji',this)">Teknoloji</button></div></div><div id="explorePeopleSearchResults"></div><div id="exploreFeed"></div></section>
-<section id="page-auth" class="page hidden"><div class="card form-card"><h2>Hesabına giriş yap</h2><p class="muted">PUSULA topluluğuna katıl veya hesabına eriş.</p><div class="tabs"><button class="tab active" id="loginTab" onclick="authMode('login')">Giriş yap</button><button class="tab" id="signupTab" onclick="authMode('signup')">Kayıt ol</button></div><form id="authForm" class="form-grid" onsubmit="submitAuth(event)"><div id="nameField" class="hidden"><label>Ad soyad / işletme adı</label><input class="field" id="fullName" maxlength="80"></div><div id="typeField" class="hidden"><label>Hesap türü</label><select class="field" id="accountType"><option value="individual">Bireysel</option><option value="business">İşletme</option></select></div><div><label>E-posta</label><input class="field" id="authEmail" type="email" autocomplete="email" required></div><div><label>Şifre</label><input class="field" id="authPassword" type="password" minlength="6" autocomplete="current-password" required></div><button class="btn btn-primary" id="authSubmit">Giriş yap</button><p class="small muted">Kayıt olarak <a href="#" onclick="go('terms');return false">Kullanım Koşulları</a> ve <a href="#" onclick="go('privacy');return false">Gizlilik Politikası</a>’nı kabul etmiş olursun.</p></form></div></section>
+<section id="page-auth" class="page hidden"><div class="card form-card"><h2>Hesabına giriş yap</h2><p class="muted">PUSULA topluluğuna katıl veya hesabına eriş.</p><div class="tabs"><button class="tab active" id="loginTab" onclick="authMode('login')">Giriş yap</button><button class="tab" id="signupTab" onclick="authMode('signup')">Kayıt ol</button></div><form id="authForm" class="form-grid" onsubmit="submitAuth(event)"><div id="nameField" class="hidden"><label>Ad soyad / işletme adı</label><input class="field" id="fullName" maxlength="80"></div><div id="typeField" class="hidden"><label>Hesap türü</label><select class="field" id="accountType"><option value="individual">Bireysel</option><option value="business">İşletme</option></select></div><div><label>E-posta</label><input class="field" id="authEmail" type="email" autocomplete="email" required></div><div><label>Şifre</label><input class="field" id="authPassword" type="password" minlength="6" autocomplete="current-password" required></div><div id="forgotPasswordWrap"><button type="button" class="action" onclick="sendPasswordReset()">Şifremi unuttum</button></div><button class="btn btn-primary" id="authSubmit">Giriş yap</button><p class="small muted">Kayıt olarak <a href="#" onclick="go('terms');return false">Kullanım Koşulları</a> ve <a href="#" onclick="go('privacy');return false">Gizlilik Politikası</a>’nı kabul etmiş olursun.</p></form></div></section>
 <section id="page-profile" class="page hidden"><div id="profileContent"></div></section>
 <section id="page-public-profile" class="page hidden"><div id="publicProfileContent"></div></section>
 <section id="page-messages" class="page hidden"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="section-title">Mesajlar</h2><button class="btn btn-light" onclick="loadMessages()">Yenile</button></div><div class="message-layout"><div class="conversation-list" id="conversationList"></div><div class="chat-area"><div class="chat-messages" id="chatMessages"><div class="empty">Bir sohbet seç.</div></div><div class="chat-compose"><input id="messageInput" class="field" maxlength="2000" placeholder="Mesajını yaz..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn btn-primary" onclick="sendMessage()">Gönder</button></div></div></div></div></section>
-<section id="page-notifications" class="page hidden"><div class="card"><h2 class="section-title">Bildirimler</h2><div id="notificationsList"></div></div></section>
+<section id="page-notifications" class="page hidden"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 class="section-title">Bildirimler</h2><button class="btn btn-light" onclick="loadNotifications()">Yenile</button></div><div id="notificationsList"></div></div></section>
 <section id="page-admin" class="page hidden"><div class="card"><h2 class="section-title">Yönetim paneli</h2><div class="tabs"><button class="tab active" onclick="adminTab('ads',this)">Reklamlar</button><button class="tab" onclick="adminTab('blocks',this)">Kullanıcı engelleri</button><button class="tab" onclick="adminTab('reports',this)">İçerik şikâyetleri</button></div><div id="adminContent"></div></div></section>
 <section id="page-about" class="page hidden"><div class="card"><h2 class="section-title">Hakkımızda</h2><p>PUSULA; bireysel kullanıcıların ve işletmelerin fırsatlarını, önerilerini ve deneyimlerini paylaşabilmesi için oluşturulmuş ücretsiz bir topluluk platformudur. Normal hesap kullanımı ücretsizdir. Platformun gelir modeli reklam gösterimleri ve işletmelerin satın aldığı reklam alanlarıdır.</p></div></section>
 <section id="page-contact" class="page hidden"><div class="card"><h2 class="section-title">İletişim</h2><p>Görüş, öneri ve destek taleplerin için bize ulaşabilirsin.</p><p><strong>E-posta:</strong> <a href="mailto:me.cantav@gmail.com">me.cantav@gmail.com</a></p></div></section>
@@ -76,7 +78,7 @@
 const SUPABASE_URL='https://fmsncivkhxhaawpsrdrv.supabase.co';
 const SUPABASE_KEY='sb_publishable_sYNy-sOUsX2MYU2pP_xI-g_kwy6G-0B';
 const STORAGE_BUCKET='post-media';
-const ADS_INTERVAL=4;
+const ADS_INTERVAL=8;
 const ADMIN_EMAIL='me.cantav@gmail.com'; // İletişim adresidir; tek başına yönetici yetkisi vermez.
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
@@ -151,6 +153,7 @@ function authMode(mode){
   $('typeField').classList.toggle('hidden',mode!=='signup');
   $('authSubmit').textContent=mode==='signup'?'Hesap oluştur':'Giriş yap';
   $('authPassword').autocomplete=mode==='signup'?'new-password':'current-password';
+  const forgot=$('forgotPasswordWrap');if(forgot)forgot.classList.toggle('hidden',mode!=='login');
 }
 async function ensureProfile(user,metadata={}){
   if(!user)return null;
@@ -197,6 +200,40 @@ async function submitAuth(e){
     go('home');
   }
 }
+
+async function sendPasswordReset(){
+  const email=$('authEmail')?.value.trim();
+  if(!email){toast('Önce e-posta adresini yaz.');$('authEmail')?.focus();return}
+  const redirectTo=window.location.origin+window.location.pathname;
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo});
+  if(error){toast('Şifre sıfırlama e-postası gönderilemedi: '+error.message);return}
+  toast('Şifre yenileme bağlantısı e-posta adresine gönderildi. Gelen kutunu ve spam klasörünü kontrol et.');
+}
+async function finishPasswordRecovery(){
+  const password=prompt('Yeni şifreni gir (en az 6 karakter):');
+  if(password===null)return;
+  if(password.length<6){toast('Şifre en az 6 karakter olmalı.');return}
+  const confirmPassword=prompt('Yeni şifreni tekrar gir:');
+  if(confirmPassword===null)return;
+  if(password!==confirmPassword){toast('Şifreler eşleşmiyor.');return}
+  const {error}=await sb.auth.updateUser({password});
+  if(error){toast('Şifre güncellenemedi: '+error.message);return}
+  toast('Şifren başarıyla güncellendi.');
+  go('profile');
+}
+async function changePassword(){
+  if(!currentUser){go('auth');return}
+  const password=prompt('Yeni şifreni gir (en az 6 karakter):');
+  if(password===null)return;
+  if(password.length<6){toast('Şifre en az 6 karakter olmalı.');return}
+  const confirmPassword=prompt('Yeni şifreni tekrar gir:');
+  if(confirmPassword===null)return;
+  if(password!==confirmPassword){toast('Şifreler eşleşmiyor.');return}
+  const {error}=await sb.auth.updateUser({password});
+  if(error){toast('Şifre değiştirilemedi: '+error.message);return}
+  toast('Şifren güncellendi.');
+}
+
 async function logout(){
   const {error}=await sb.auth.signOut();
   if(error){toast('Çıkış yapılamadı: '+error.message);return}
@@ -393,7 +430,7 @@ function renderFeed(target,posts,likedSet=likedPostIds){
   let out='';
   posts.forEach((post,i)=>{
     out+=postCard(post,i,likedSet);
-    if(i===2&&hasEnoughPublicContent()){
+    if(i===5&&hasEnoughPublicContent()){
       out+='<div class="adbox"><div class="adlabel">Reklam</div><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-9318621628729989" data-ad-format="fluid" data-ad-layout-key="-fb+5w+4e-db+86" data-ad-slot="3029109009"></ins></div>';
     }
     if((i+1)%ADS_INTERVAL===0&&feedAds.length){
@@ -539,7 +576,7 @@ async function loadMyProfile(){
     sb.from('follows').select('*',{count:'exact',head:true}).eq('following_id',currentUser.id),
     sb.from('follows').select('*',{count:'exact',head:true}).eq('follower_id',currentUser.id)
   ]);
-  $('profileContent').innerHTML=`<div class="card" style="padding:0;overflow:hidden"><div class="profile-cover" style="${safeUrl(profile.cover_url)?`background-image:url('${esc(safeUrl(profile.cover_url))}')`:''}"></div><div class="profile-info">${avatar(profileName(profile),profile.avatar_url)}<h2 style="margin:8px 0 3px">${esc(profileName(profile))}</h2><div class="muted small">${profile.account_type==='business'?'İşletme hesabı':'Bireysel hesap'} · ${esc(currentUser.email||'')}</div><p>${esc(profile.bio||'Henüz biyografi eklenmemiş.')}</p><div class="profile-grid"><div class="stat"><strong>${posts||0}</strong><span class="small muted">Paylaşım</span></div><div class="stat"><strong>${followers||0}</strong><span class="small muted">Takipçi</span></div><div class="stat"><strong>${following||0}</strong><span class="small muted">Takip</span></div></div><button class="btn btn-primary" style="margin-top:14px" onclick="editProfile()">Profili düzenle</button></div></div>${hasEnoughPublicContent()?'<div class="adbox"><div class="adlabel">Reklam</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9318621628729989" data-ad-slot="2410288217" data-ad-format="auto" data-full-width-responsive="true"></ins></div>':''}<div class="card"><h3 class="section-title">Paylaşımlarım</h3><div id="myPosts"></div></div>`;
+  $('profileContent').innerHTML=`<div class="card" style="padding:0;overflow:hidden"><div class="profile-cover" style="${safeUrl(profile.cover_url)?`background-image:url('${esc(safeUrl(profile.cover_url))}')`:''}"></div><div class="profile-info">${avatar(profileName(profile),profile.avatar_url)}<h2 style="margin:8px 0 3px">${esc(profileName(profile))}</h2><div class="muted small">${profile.account_type==='business'?'İşletme hesabı':'Bireysel hesap'} · ${esc(currentUser.email||'')}</div><p>${esc(profile.bio||'Henüz biyografi eklenmemiş.')}</p><div class="profile-grid"><div class="stat"><strong>${posts||0}</strong><span class="small muted">Paylaşım</span></div><div class="stat"><strong>${followers||0}</strong><span class="small muted">Takipçi</span></div><div class="stat"><strong>${following||0}</strong><span class="small muted">Takip</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-primary" onclick="editProfile()">Profili düzenle</button><button class="btn btn-light" onclick="changePassword()">Şifreyi değiştir</button></div></div></div>${hasEnoughPublicContent()?'<div class="adbox"><div class="adlabel">Reklam</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9318621628729989" data-ad-slot="2410288217" data-ad-format="auto" data-full-width-responsive="true"></ins></div>':''}<div class="card"><h3 class="section-title">Paylaşımlarım</h3><div id="myPosts"></div></div>`;
   const {data,error:postError}=await sb.from('posts').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(60);
   const decorated=postError?[]:await enrichProfilePosts(data,profile);
   $('myPosts').innerHTML=postError?esc(postError.message):decorated.map((post,i)=>postCard(post,i,likedPostIds)).join('')||'<div class="empty">Henüz paylaşım yapmadın.</div>';
@@ -553,13 +590,35 @@ async function enrichProfilePosts(rows,author){
 }
 function editProfile(){
   const p=currentProfile||{};
-  $('modalRoot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h3>Profili düzenle</h3><button class="action" onclick="closeModal()">✕</button></div><div class="form-grid"><label>Ad / işletme adı<input id="editName" class="field" maxlength="80" value="${esc(p.display_name||'')}"></label><label>Biyografi<textarea id="editBio" class="field" maxlength="300">${esc(p.bio||'')}</textarea></label><label>Şehir<input id="editCity" class="field" maxlength="80" value="${esc(p.city||'')}"></label><label>Profil fotoğrafı URL<input id="editAvatar" class="field" value="${esc(p.avatar_url||'')}" placeholder="https://..."></label><label>Kapak fotoğrafı URL<input id="editCover" class="field" value="${esc(p.cover_url||'')}" placeholder="https://..."></label><button class="btn btn-primary" onclick="saveProfile()">Kaydet</button></div></div></div>`;
+  $('modalRoot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h3>Profili düzenle</h3><button class="action" onclick="closeModal()">✕</button></div><div class="form-grid"><label>Ad / işletme adı<input id="editName" class="field" maxlength="80" value="${esc(p.display_name||'')}"></label><label>Biyografi<textarea id="editBio" class="field" maxlength="300">${esc(p.bio||'')}</textarea></label><label>Şehir<input id="editCity" class="field" maxlength="80" value="${esc(p.city||'')}"></label><label>Profil fotoğrafı URL<input id="editAvatar" class="field" value="${esc(p.avatar_url||'')}" placeholder="https://..."></label><label>Profil fotoğrafı yükle<input id="editAvatarFile" class="field" type="file" accept="image/*"></label><label>Kapak fotoğrafı URL<input id="editCover" class="field" value="${esc(p.cover_url||'')}" placeholder="https://..."></label><label>Kapak fotoğrafı yükle<input id="editCoverFile" class="field" type="file" accept="image/*"></label><p class="small muted">Yüklenen görseller en fazla 5 MB olmalı. Depolama izni Supabase Storage kurallarına bağlıdır.</p><button class="btn btn-primary" onclick="saveProfile()">Kaydet</button></div></div></div>`;
 }
 function closeModal(){$('modalRoot').innerHTML=''}
+async function uploadProfileImage(file,kind){
+  if(!file)return null;
+  if(!file.type.startsWith('image/'))throw new Error('Yalnızca görsel dosyası yükleyebilirsin.');
+  if(file.size>5*1024*1024)throw new Error('Profil ve kapak görseli en fazla 5 MB olabilir.');
+  const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8)||'jpg';
+  const path=`${currentUser.id}/profile/${kind}-${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  const {error}=await sb.storage.from(STORAGE_BUCKET).upload(path,file,{upsert:false,contentType:file.type});
+  if(error)throw error;
+  return sb.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
+}
 async function saveProfile(){
+  if(!currentUser){toast('Önce giriş yapmalısın.');return}
   const display_name=$('editName').value.trim();
   if(display_name.length<2){toast('Ad en az 2 karakter olmalı.');return}
-  const payload={display_name,bio:$('editBio').value.trim(),city:$('editCity').value.trim()||null,avatar_url:safeUrl($('editAvatar').value)||null,cover_url:safeUrl($('editCover').value)||null};
+  const avatarFile=$('editAvatarFile')?.files?.[0]||null;
+  const coverFile=$('editCoverFile')?.files?.[0]||null;
+  let avatar_url=safeUrl($('editAvatar').value)||null;
+  let cover_url=safeUrl($('editCover').value)||null;
+  try{
+    if(avatarFile)avatar_url=await uploadProfileImage(avatarFile,'avatar');
+    if(coverFile)cover_url=await uploadProfileImage(coverFile,'cover');
+  }catch(error){
+    toast('Görsel yüklenemedi: '+(error.message||'Supabase Storage iznini kontrol et.'));
+    return;
+  }
+  const payload={display_name,bio:$('editBio').value.trim(),city:$('editCity').value.trim()||null,avatar_url,cover_url};
   const {data,error}=await sb.from('profiles').update(payload).eq('id',currentUser.id).select().maybeSingle();
   if(error){toast('Profil kaydedilemedi: '+error.message);return}
   currentProfile=data||{...currentProfile,...payload};closeModal();await loadMyProfile();toast('Profil güncellendi.');
@@ -819,7 +878,8 @@ async function unblockUser(userId){
 async function boot(){
   $('year').textContent=new Date().getFullYear();
   await refreshAuth();
-  sb.auth.onAuthStateChange((_event,session)=>{
+  sb.auth.onAuthStateChange((event,session)=>{
+    if(event==='PASSWORD_RECOVERY'){Promise.resolve().then(finishPasswordRecovery);}
     Promise.resolve().then(async()=>{
       if(!session?.user&&messageRealtimeChannel){await sb.removeChannel(messageRealtimeChannel);messageRealtimeChannel=null;activeConversation=null}
       await refreshAuth(session?.user||null);
